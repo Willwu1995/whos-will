@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="吴维政(Will)的个人网站 - 连续创业者,AI产品探索者,终身学习者">
+    <meta name="keywords" content="吴维政,Will,创业,AI,投资,历史,心灵魔法师,橄榄枝健康">
+    <meta name="author" content="吴维政">
+    <meta property="og:title" content="吴维政Will的个人介绍">
+    <meta property="og:description" content="连续创业者,AI产品探索者,终身学习者">
+    <meta property="og:type" content="website">
+    <title>吴维政Will的个人介绍</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f5f7ff',
+                            100: '#ebf0ff',
+                            200: '#dde5ff',
+                            300: '#c2ceff',
+                            400: '#9aa8ff',
+                            500: '#5850EC', // 主色调
+                            600: '#4338ca',
+                            700: '#3730a3',
+                            800: '#312e81',
+                            900: '#282566',
+                        },
+                        secondary: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#6B7280', // 次要色调
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter var', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-up': 'fadeUp 0.6s ease-out forwards',
+                        'fade-in': 'fadeIn 0.4s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        /* 基础样式 */
+        html {
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* 滚动条美化 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+
+        /* 动画延迟 */
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+
+        /* 卡片悬停效果 */
+        .hover-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hover-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dark .hover-card:hover {
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 图片容器 */
+        .image-wrapper {
+            position: relative;
+            overflow: hidden;
+            background: #f8fafc;
+            border-radius: 0.75rem;
+        }
+        
+        .dark .image-wrapper {
+            background: #1e293b;
+        }
+        
+        .image-wrapper img {
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        
+        .image-wrapper img.loaded {
+            opacity: 1;
+        }
+        
+        .image-wrapper:hover img.loaded {
+            transform: scale(1.05);
+        }
+
+        /* QR码容器优化 */
+        .qr-container {
+            height: 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .qr-container.show {
+            height: 10rem;
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            margin: 0.5rem 0;
+        }
+
+        /* 相关文字过渡效果 */
+        [data-qr-related] {
+            transition: margin 0.3s ease;
+        }
+
+        /* 调整QR码隐藏时的间距 */
+        .qr-container:not(.show) ~ * {
+            margin-top: 1.5rem;
+        }
+
+        .qr-container.show ~ * {
+            margin-top: 1.5rem;
+        }
+
+        /* 移动端优化 */
+        @media (max-width: 640px) {
+            .container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            .hover-card {
+                padding: 1rem;
+            }
+            
+            .qr-container.show {
+                height: 10rem;
+            }
+        }
+
+        /* 触控优化 */
+        .touch-manipulation {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 按钮点击效果 */
+        .contact-btn:active {
+            transform: scale(0.98);
+        }
+
+        @media (min-width: 640px) {
+            .qr-container.show {
+                height: 12rem;
+            }
+        }
+    </style>
+    <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+</head>
+
+<body class="bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 min-h-screen text-gray-800 dark:text-gray-200 transition-colors duration-300">
+    <!-- Theme Toggle -->
+    <div class="fixed top-4 right-4 z-50">
+        <button id="themeToggle" 
+                class="p-3 rounded-full bg-white/80 dark:bg-gray-800/80 backdrop-blur shadow-lg hover:shadow-xl transition-all duration-200"
+                aria-label="切换深色/浅色模式">
+            <i class="fas fa-sun text-yellow-500 dark:hidden" aria-hidden="true"></i>
+            <i class="fas fa-moon text-blue-300 hidden dark:block" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <div class="container mx-auto px-4 sm:px-6 py-8 sm:py-12 max-w-4xl">
+        <div class="bg-white/90 dark:bg-gray-800/90 backdrop-blur-lg p-4 sm:p-8 rounded-xl sm:rounded-2xl shadow-xl space-y-8 sm:space-y-12">
+            <!-- 个人照片 -->
+            <div class="flex justify-center animate-fade-up">
+                <div class="relative group">
+                    <div class="w-32 sm:w-48 h-32 sm:h-48 overflow-hidden rounded-full shadow-xl ring-4 ring-white dark:ring-gray-700">
+                        <div class="image-wrapper" id="avatar-wrapper">
+                            <img src="./avatar.jpg" 
+                                 alt="吴维政Will的个人照片"
+                                 class="w-full h-full object-cover transform group-hover:scale-105 transition-all duration-300"
+                                 loading="eager">
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-primary-500 text-white px-3 py-1 rounded-full text-xs sm:text-sm shadow-lg">
+                        上海 静安
+                    </div>
+                </div>
+            </div>
+
+            <!-- 标题部分 -->
+            <div class="text-center animate-fade-up delay-1 space-y-2 sm:space-y-4">
+                <h1 class="text-2xl sm:text-4xl font-bold">hello，this is Will</h1>
+                <h1 class="text-2xl sm:text-4xl font-bold bg-gradient-to-r from-primary-500 to-primary-700 text-transparent bg-clip-text">
+                    你好，我是吴维政
+                </h1>
+            </div>
+
+            <!-- 个人简介 -->
+            <div class="animate-fade-up delay-2">
+                <h2 class="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 flex items-center">
+                    <i class="fas fa-user mr-3 text-primary-500"></i>关于我
+                </h2>
+                <div class="space-y-3 sm:space-y-4">
+                    <div class="hover-card bg-white/50 dark:bg-gray-700/50 p-4 sm:p-6 rounded-lg sm:rounded-xl">
+                        <p class="text-sm sm:text-base leading-relaxed sm:leading-7">生于大别山麓，学在三坊七巷。</p>
+                        <p class="text-sm sm:text-base leading-relaxed sm:leading-7">自诩深圳人，流浪在魔都。</p>
+                    </div>
+                    <div class="hover-card bg-white/50 dark:bg-gray-700/50 p-4 sm:p-6 rounded-lg sm:rounded-xl">
+                        <p class="text-sm sm:text-base leading-relaxed sm:leading-7">从校园到社会的连续创业者。</p>
+                        <p class="text-sm sm:text-base leading-relaxed sm:leading-7">有幸保留创业者的"求真"和"务实"。</p>
+                    </div>
+                    <div class="hover-card bg-white/50 dark:bg-gray-700/50 p-4 sm:p-6 rounded-lg sm:rounded-xl">
+                        <p class="text-sm sm:text-base leading-relaxed sm:leading-7">对"有趣"和"真相"永远充满好奇心。</p>
+                        <p class="text-sm sm:text-base leading-relaxed sm:leading-7">Will will rock you。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 创业经历 -->
+            <div class="animate-fade-up delay-2">
+                <h2 class="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 flex items-center">
+                    <i class="fas fa-rocket mr-3 text-primary-500"></i>我参与创办了三家公司
+                </h2>
+                <div class="space-y-3 sm:space-y-4">
+                    <div class="hover-card bg-white/50 dark:bg-gray-700/50 p-4 sm:p-6 rounded-lg sm:rounded-xl">
+                        <div class="flex items-center flex-wrap sm:flex-nowrap">
+                            <span class="text-primary-500 font-semibold mr-3 sm:mr-4 text-sm sm:text-base mb-1 sm:mb-0 w-full sm:w-auto">2024</span>
+                            <a href="https://bebetter.asia/chat/Mm2EbbMOMlWvGHFt" 
+                               target="_blank" 
+                               class="hover:text-primary-500 transition-colors text-sm sm:text-base">
+                                联合创办「<span class="text-primary-500 font-semibold">心灵魔法师</span>」AI心理健康服务，"让每颗心，都被看见"。
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hover-card bg-white/50 dark:bg-gray-700/50 p-4 sm:p-6 rounded-lg sm:rounded-xl">
+                        <div class="flex items-center flex-wrap sm:flex-nowrap">
+                            <span class="text-primary-500 font-semibold mr-3 sm:mr-4 text-sm sm:text-base mb-1 sm:mb-0 w-full sm:w-auto">2017</span>
+                            <a href="https://www.glzhealth.com" 
+                               target="_blank" 
+                               class="hover:text-primary-500 transition-colors text-sm sm:text-base">
+                                参与创办「<span class="text-primary-500 font-semibold">橄榄枝健康</span>」消费健康数字化服务商，IDG&经纬投资，准独角兽，"让健康守护更简单"
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hover-card bg-white/50 dark:bg-gray-700/50 p-4 sm:p-6 rounded-lg sm:rounded-xl">
+                        <div class="flex items-center flex-wrap sm:flex-nowrap">
+                            <span class="text-primary-500 font-semibold mr-3 sm:mr-4 text-sm sm:text-base mb-1 sm:mb-0 w-full sm:w-auto">2014</span>
+                            <p class="text-sm sm:text-base">大二创办「微微一校」校园生活服务平台，获得天使投资</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 喜欢的产品 -->
+            <div class="animate-fade-up delay-2">
+                <h2 class="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 flex items-center">
+                    <i class="fas fa-heart mr-3 text-primary-500"></i>我近来喜欢的产品
+                </h2>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="hover-card bg-white/50 dark:bg-gray-700/50 p-3 sm:p-6 rounded-lg sm:rounded-xl text-center">
+                        <i class="fas fa-code text-2xl sm:text-3xl mb-2 sm:mb-3 text-primary-500"></i>
+                        <p class="font-semibold mb-1 sm:mb-2 text-sm sm:text-base">cursor</p>
+                        <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400">小白也能实现产品梦</p>
+                    </div>
+                    <div class="hover-card bg-white/50 dark:bg-gray-700/50 p-3 sm:p-6 rounded-lg sm:rounded-xl text-center">
+                        <i class="fas fa-coins text-2xl sm:text-3xl mb-2 sm:mb-3 text-primary-500"></i>
+                        <p class="font-semibold mb-1 sm:mb-2 text-sm sm:text-base">生财有术</p>
+                        <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400">真实接地气赚钱社群</p>
+                    </div>
+                    <div class="hover-card bg-white/50 dark:bg-gray-700/50 p-3 sm:p-6 rounded-lg sm:rounded-xl text-center">
+                        <i class="fas fa-podcast text-2xl sm:text-3xl mb-2 sm:mb-3 text-primary-500"></i>
+                        <p class="font-semibold mb-1 sm:mb-2 text-sm sm:text-base">小宇宙</p>
+                        <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400">最优质的信息渠道</p>
+                    </div>
+                    <div class="hover-card bg-white/50 dark:bg-gray-700/50 p-3 sm:p-6 rounded-lg sm:rounded-xl text-center">
+                        <i class="fas fa-gamepad text-2xl sm:text-3xl mb-2 sm:mb-3 text-primary-500"></i>
+                        <p class="font-semibold mb-1 sm:mb-2 text-sm sm:text-base">文明之旅</p>
+                        <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400">换位思考的历史游戏</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 感兴趣的事情 -->
+            <div class="animate-fade-up delay-3">
+                <h2 class="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 flex items-center">
+                    <i class="fas fa-star mr-3 text-primary-500"></i>我最感兴趣的三件事
+                </h2>
+                <div class="space-y-3 sm:space-y-4">
+                    <div class="hover-card bg-white/50 dark:bg-gray-700/50 p-4 sm:p-6 rounded-lg sm:rounded-xl">
+                        <h3 class="text-lg sm:text-xl font-semibold mb-3 sm:mb-4 flex items-center">
+                            <i class="fas fa-robot mr-2 text-primary-500"></i>AI
+                        </h3>
+                        <div class="space-y-2">
+                            <p class="text-sm sm:text-base">我相信AI是人类有史以来最伟大的革命。</p>
+                            <p class="text-sm sm:text-base">通过革新生产工具，重塑生产关系，AI将改变一切。</p>
+                            <p class="text-sm sm:text-base">虽然目前技术突破困难重重，商业应用表现平平，行业泡沫摇摇欲坠。</p>
+                            <p class="text-sm sm:text-base">但，硅基家人必定会成为现实。</p>
+                        </div>
+                    </div>
+                    <div class="hover-card bg-white/50 dark:bg-gray-700/50 p-4 sm:p-6 rounded-lg sm:rounded-xl">
+                        <h3 class="text-lg sm:text-xl font-semibold mb-3 sm:mb-4 flex items-center">
+                            <i class="fas fa-chart-line mr-2 text-primary-500"></i>投资
+                        </h3>
+                        <div class="space-y-2">
+                            <p class="text-sm sm:text-base">我认为投资是终身学习者的必修课。</p>
+                            <p class="text-sm sm:text-base">如果说钱是价值的度量，那投资就是价值的认知和取向的总和。</p>
+                            <p class="text-sm sm:text-base">投资是表达，理解和更新世界认知的最佳方法。</p>
+                            <p class="text-sm sm:text-base">对人、事、物，如何分配有限的资源和时间，去践行认知和取向，以实现个人最大价值。</p>
+                            <p class="text-sm sm:text-base">这值得学习一辈子。</p>
+                        </div>
+                    </div>
+                    <div class="hover-card bg-white/50 dark:bg-gray-700/50 p-4 sm:p-6 rounded-lg sm:rounded-xl">
+                        <h3 class="text-lg sm:text-xl font-semibold mb-3 sm:mb-4 flex items-center">
+                            <i class="fas fa-book-open mr-2 text-primary-500"></i>历史
+                        </h3>
+                        <div class="space-y-2">
+                            <p class="text-sm sm:text-base">太阳底下无新鲜事。</p>
+                            <p class="text-sm sm:text-base">历史不会重复，但会押韵。</p>
+                            <p class="text-sm sm:text-base">看历史就像是玩一场模拟人生的冒险游戏。</p>
+                            <p class="text-sm sm:text-base">置身其中，换位思考：如果是我，我会怎么办？为什么？</p>
+                            <p class="text-sm sm:text-base">保持好奇和谦卑，不断探索和逼近真相。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 联系方式 -->
+            <div class="animate-fade-up delay-3">
+                <h2 class="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 flex items-center">
+                    <i class="fas fa-envelope mr-3 text-primary-500"></i>联系我
+                </h2>
+                <div class="space-y-4">
+                    <div class="text-center space-y-2">
+                        <button onclick="toggleQRCode('political-insight-qr')" 
+                                class="contact-btn group inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-all duration-200 text-sm sm:text-base touch-manipulation">
+                            <i class="fas fa-qrcode mr-2 group-hover:scale-110 transition-transform"></i>
+                            <span>关注「政见世界」</span>
+                        </button>
+                        <div id="political-insight-qr" class="qr-container">
+                            <div class="image-wrapper w-36 sm:w-48 h-36 sm:h-48 mx-auto rounded-xl overflow-hidden">
+                                <img src="./qr1.jpg" 
+                                     alt="政见世界公众号二维码"
+                                     class="w-full h-full object-cover"
+                                     loading="lazy">
+                            </div>
+                        </div>
+                        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400">我会分享思考和行动。</p>
+                    </div>
+
+                    <div class="text-center space-y-2">
+                        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400">期望通过分享，吸引和结识同类。</p>
+                        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400">一起探索和拥抱新变化、新的可能性。</p>
+                    </div>
+
+                    <div class="text-center space-y-2">
+                        <button onclick="toggleQRCode('chat-qr')" 
+                                class="contact-btn group inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-all duration-200 text-sm sm:text-base touch-manipulation">
+                            <i class="fas fa-comments mr-2 group-hover:scale-110 transition-transform"></i>
+                            <span>欢迎找我聊天</span>
+                        </button>
+                        <div id="chat-qr" class="qr-container">
+                            <div class="image-wrapper w-36 sm:w-48 h-36 sm:h-48 mx-auto rounded-xl overflow-hidden">
+                                <img src="./qr2.jpg" 
+                                     alt="与我聊天二维码"
+                                     class="w-full h-full object-cover"
+                                     loading="lazy">
+                            </div>
+                        </div>
+                        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400">碰撞想法，链接下一个可能性。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 作者信息 -->
+            <div class="pt-6 sm:pt-8 border-t border-gray-200 dark:border-gray-700">
+                <div class="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
+                    <div class="flex items-center space-x-4">
+                        <img src="./avatar.jpg" alt="Will" class="w-10 sm:w-12 h-10 sm:h-12 rounded-full">
+                        <div>
+                            <h3 class="font-semibold text-sm sm:text-base">Will</h3>
+                            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400">连续创业者 / AI产品探索者 / 终身学习者</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-6">
+                        <a href="https://weixin.qq.com/" target="_blank" 
+                           class="text-gray-600 hover:text-primary-500 dark:text-gray-400 dark:hover:text-primary-400 transition-colors duration-200 p-2">
+                            <i class="fab fa-weixin text-lg sm:text-xl"></i>
+                        </a>
+                        <a href="tel:+86" 
+                           class="text-gray-600 hover:text-primary-500 dark:text-gray-400 dark:hover:text-primary-400 transition-colors duration-200 p-2">
+                            <i class="fas fa-phone text-lg sm:text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="text-center mt-4 sm:mt-6 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
+                    <p>© <span id="currentYear"></span> Will. All rights reserved.</p>
+                    <p>最后更新于 <span id="lastUpdated"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        
+        // Check system preference
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // 图片加载处理
+        function handleImageLoad(img, wrapper) {
+            if (!img || !wrapper) return;
+            
+            const loadImage = (src) => {
+                return new Promise((resolve, reject) => {
+                    const img = new Image();
+                    img.onload = () => resolve(true);
+                    img.onerror = () => reject(false);
+                    img.src = src;
+                });
+            };
+
+            loadImage(img.src)
+                .then(() => {
+                    img.classList.add('loaded');
+                    wrapper.classList.add('loaded');
+                })
+                .catch(() => {
+                    console.warn('Image failed to load:', img.src);
+                    wrapper.innerHTML = `
+                        <div class="flex items-center justify-center w-full h-full bg-gray-100 dark:bg-gray-700">
+                            <span class="text-gray-500 dark:text-gray-400 text-center">
+                                <i class="fas fa-qrcode text-2xl mb-2"></i><br>
+                                二维码加载失败
+                            </span>
+                        </div>
+                    `;
+                });
+        }
+
+        // 初始化所有图片加载
+        document.addEventListener('DOMContentLoaded', () => {
+            const imageWrappers = document.querySelectorAll('.image-wrapper');
+            imageWrappers.forEach(wrapper => {
+                const img = wrapper.querySelector('img');
+                handleImageLoad(img, wrapper);
+            });
+
+            // 更新年份和最后更新时间
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            document.getElementById('lastUpdated').textContent = new Date().toLocaleDateString('zh-CN');
+
+            adjustButtonWidths();
+            window.addEventListener('resize', adjustButtonWidths);
+        });
+
+        // QR码显示逻辑优化
+        function toggleQRCode(id) {
+            const container = document.getElementById(id);
+            const allContainers = document.querySelectorAll('.qr-container');
+            
+            // 关闭其他打开的二维码
+            allContainers.forEach(c => {
+                if (c.id !== id && c.classList.contains('show')) {
+                    c.classList.remove('show');
+                }
+            });
+            
+            // 切换当前二维码的显示状态
+            container.classList.toggle('show');
+        }
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.animate-fade-up').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(20px)';
+            observer.observe(element);
+        });
+
+        // 设置按钮等宽
+        function adjustButtonWidths() {
+            const politicalBtn = document.querySelector('button[onclick="toggleQRCode(\'political-insight-qr\')"]');
+            const chatBtn = document.querySelector('button[onclick="toggleQRCode(\'chat-qr\')"]');
+            
+            // 重置宽度以获取自然宽度
+            politicalBtn.style.width = 'auto';
+            chatBtn.style.width = 'auto';
+            
+            // 获取最大宽度
+            const maxWidth = Math.max(
+                politicalBtn.offsetWidth,
+                chatBtn.offsetWidth
+            ) + 16; // 添加一些额外的padding以确保文本不会太紧凑
+            
+            // 设置两个按钮为相同的宽度
+            politicalBtn.style.width = `${maxWidth}px`;
+            chatBtn.style.width = `${maxWidth}px`;
+        }
+    </script>
+</body>
+</html>    
